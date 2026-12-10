@@ -1,0 +1,49 @@
+# Cross-Perturbation Transfer in Hopper-v5
+
+Yiding Wang 负责环境、扰动验证和强度校准。Huale Dong 负责训练和评估。Hao Wang 负责统计和写作。
+
+## 安装和复现
+
+使用 Python 3.12，在项目根目录执行 `python -m venv .venv`。PowerShell 用 `.\.venv\Scripts\Activate.ps1` 激活环境，Linux/WSL 用 `source .venv/bin/activate`。也可以直接用虚拟环境中的 Python 执行下列命令。
+
+```sh
+python -m pip install -r requirements.txt
+python verify_env.py
+python train_reference.py --steps 1000000 --seed 42 --output runs/reference.zip
+python calibrate.py --checkpoint runs/reference.zip --episodes 20 --eval-seed 10000 --output runs/calibration
+```
+
+`train_reference.py` 训练一个替代用的无扰动 SB3 PPO 参考策略。参考 checkpoint 只用于选强度。主矩阵的五种训练条件应由训练负责人用同一 PPO 实现和超参数重新训练。若统一训练管线更换 PPO 实现，请在其名下做一次校准复核，再冻结强度。校准脚本加载本组可信的 SB3 PPO ZIP。
+
+## 环境契约
+
+```python
+from hopper_env import make_env
+
+env = make_env("OBS", 0.04)  # 此处仅演示接口，实验值以校准 JSON 为准
+obs, info = env.reset(seed=10000)
+obs, reward, terminated, truncated, info = env.step(env.action_space.sample())
+env.close()
+```
+
+底层环境是 Gymnasium 的 Hopper-v5，观测 11 维、动作 3 维，默认每回合最多 1,000 步。训练和评估使用同一构造函数。显式 reset seed 同时固定初始状态与独立扰动随机流。OBS 的初始观测保持原样，扰动从第一次 step 的输出开始。
+
+| 家族 | Proposal 字段 | 实现 |
+| --- | --- | --- |
+| NONE | 无 | 标准 Hopper-v5 |
+| OBS | `state / noise_sigma` | 每步一个零均值高斯标量，广播到完整观测 |
+| ACT | `action / noise_sigma` | 每步一个零均值高斯标量，广播到输入动作，保留 MuJoCo 原生 actuator 限幅 |
+| REW | `reward / noise_sigma` | 每步将零均值高斯标量加到返回奖励 |
+| DYN | `robust_force / robust_force_sigma` | 每步采样零均值高斯标量 ε，三台电机的传动系数横跨该步同步乘以 max(0.05, 1 + ε)，随后恢复 |
+
+Robust-Gymnasium 0.1.4 的配置定义有 `robust_force`，但核对该 wheel 中 Hopper-v5 的 `step` 后，仅看到 OBS、ACT、REW 分支。项目以原生 Gymnasium-MuJoCo 为底层，按 wheel 的高斯处理复现这三类，DYN 使用上表的项目自定义电机传动扰动。报告应写明这个实现决定。验证脚本检查同种子重放、零强度回归、OBS 和 REW 的作用位置，以及 ACT 与 DYN 对同一初始状态的物理轨迹影响。
+
+上游参考：[Robust-Gymnasium Hopper-v5](https://github.com/SAIL-Research-Lab/Robust-Gymnasium/blob/main/robust_gymnasium/envs/robust_mujoco/hopper_v5.py) · [Robust-Gymnasium 0.1.4](https://pypi.org/project/robust-gymnasium/0.1.4/)
+
+## 校准与交接
+
+1. 对同一个固定参考 checkpoint，用同一组 20 个 episode seed 评估 NONE 和每类的九档正强度。策略用确定性预测。每类选择均值首次达到或低于 NONE 均值 80% 的最小网格值。未经插值的网格选点可能超过 20% 的目标降幅。
+2. 输出 `calibration.json`、`episodes.csv` 和 `calibration.png`。JSON 包含 checkpoint 哈希、依赖版本、种子、阈值和各档均值。JSON 中 `did_not_cross` 的家族强度为 `null`，表示在这份网格和参考策略下没有达到阈值。用新 seed 复核边界，扩大网格或注明排除后再确定实验条件。
+3. REW 的加性零均值噪声只改变策略收到的奖励。在固定、无历史奖励输入的策略下，同 seed 的真实轨迹与无扰动轨迹相同，因此不能把带噪回报的有限样本下降解读为控制能力下降。CSV 同时保留 `nominal_reward_sum` 供复核。未通过校准的家族会减少可校准的矩阵规模，报告里要标明实际覆盖。
+
+正式评估逐回合建议固定字段 `train_family`、`test_family`、`train_seed`、`eval_seed`、`episode_return`、`nominal_reward_sum`、`terminated`、`truncated`、`end_torso_height`、`gait_regularity` 和 `gait_detected`。使用 `info["clean_torso_height"]` 和 `info["clean_root_angle"]` 计算诊断。Hopper 的 unhealthy termination 可计入跌倒，单纯时限截断不计入。回报按测试条件交付的奖励累加，同时单列未叠加奖励噪声的回报。对同一个训练 seed，各单元格复用 evaluation seed 配对方案，便于下游计算置信区间。
