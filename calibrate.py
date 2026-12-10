@@ -60,9 +60,12 @@ def save_curve(results, baseline, threshold, path):
                     "--", label="Without reward noise")
         ax.axhline(baseline, color="0.55", linestyle=":", label="Nominal baseline")
         ax.axhline(threshold, color="tab:red", linestyle="--", label="80% of baseline")
+        status = "threshold not reached"
         if result["severity"] is not None:
-            ax.axvline(result["severity"], color="tab:green", alpha=0.6, label="Selected severity")
-        ax.set(xscale="log", title=f"{family} ({result['status']})",
+            status = "threshold reached"
+            ax.axvline(result["severity"], color="tab:green", alpha=0.6,
+                       label="First crossing in this cohort")
+        ax.set(xscale="log", title=f"{family} ({status})",
                xlabel="Gaussian standard deviation", ylabel="Mean episode return")
         ax.legend(fontsize=7)
     fig.savefig(path, dpi=180)

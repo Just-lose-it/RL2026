@@ -42,6 +42,27 @@ Robust-Gymnasium 0.1.4 的配置定义有 `robust_force`，但核对该 wheel �
 
 ## 校准与交接
 
+已用仓库中的 [100 万步参考策略](results/reference.zip) 完成两组九档扫描。每组 20 个不同的评估种子，同组内所有强度复用相同种子。基准组均值 1,154.59，复核组均值 1,303.83。
+
+| 家族 | 主矩阵强度 | 基准组回报降幅 | 复核组回报降幅 |
+| --- | ---: | ---: | ---: |
+| NONE | 0 | 0% | 0% |
+| OBS | 0.32 | 25.3% | 42.2% |
+| ACT | 0.16 | 22.1% | 28.3% |
+| DYN | 0.64 | 24.4% | 42.2% |
+| REW | 未纳入 | 最高 1.4% | 最高 3.8% |
+
+主矩阵配置采用两组都达到 20% 降幅的最小网格值。DYN 在基准组首次交叉于 0.005，但复核组未重现该档降幅。两组第一个共同交叉值为 0.64。这个复核规则比单组初次交叉更严格，且离散网格与回报波动会使实际降幅有差异。REW 保留为校准结果，当前主矩阵覆盖 NONE、OBS、ACT、DYN，共 4×4 单元格和 6 个有向跨扰动对。
+
+[主矩阵配置](results/experiment_conditions.json) · [基准组图](results/calibration/calibration.png) · [复核组图](results/holdout/calibration.png)
+
+从仓库 checkpoint 复跑两组扫描：
+
+```sh
+python calibrate.py --checkpoint results/reference.zip --episodes 20 --eval-seed 10000 --output runs/calibration
+python calibrate.py --checkpoint results/reference.zip --episodes 20 --eval-seed 20000 --output runs/holdout
+```
+
 1. 对同一个固定参考 checkpoint，用同一组 20 个 episode seed 评估 NONE 和每类的九档正强度。策略用确定性预测。每类选择均值首次达到或低于 NONE 均值 80% 的最小网格值。未经插值的网格选点可能超过 20% 的目标降幅。
 2. 输出 `calibration.json`、`episodes.csv` 和 `calibration.png`。JSON 包含 checkpoint 哈希、依赖版本、种子、阈值和各档均值。JSON 中 `did_not_cross` 的家族强度为 `null`，表示在这份网格和参考策略下没有达到阈值。用新 seed 复核边界，扩大网格或注明排除后再确定实验条件。
 3. REW 的加性零均值噪声只改变策略收到的奖励。在固定、无历史奖励输入的策略下，同 seed 的真实轨迹与无扰动轨迹相同，因此不能把带噪回报的有限样本下降解读为控制能力下降。CSV 同时保留 `nominal_reward_sum` 供复核。未通过校准的家族会减少可校准的矩阵规模，报告里要标明实际覆盖。

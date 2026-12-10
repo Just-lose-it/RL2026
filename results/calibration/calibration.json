@@ -1,0 +1,254 @@
+{
+  "environment": "Hopper-v5",
+  "baseline_mean": 1154.5938728875738,
+  "threshold_mean": 923.6750983100591,
+  "epsilon": 0.2,
+  "episodes_per_point": 20,
+  "eval_seeds": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10011,
+    10012,
+    10013,
+    10014,
+    10015,
+    10016,
+    10017,
+    10018,
+    10019
+  ],
+  "checkpoint": "reference.zip",
+  "checkpoint_sha256": "896a725af300e5f5eccef15a793e597c4c43c423d93c15c05dd4e4103e82454e",
+  "reference_steps": 1000000,
+  "reference_seed": 42,
+  "versions": {
+    "gymnasium": "1.2.3",
+    "mujoco": "3.3.7",
+    "stable-baselines3": "2.8.0",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "families": {
+    "OBS": {
+      "noise_factor": "state",
+      "severity_field": "noise_sigma",
+      "severity": 0.32,
+      "status": "selected",
+      "curve": [
+        {
+          "severity": 0.005,
+          "mean_return": 1091.4838930702626,
+          "mean_nominal_reward": 1091.4838930702626
+        },
+        {
+          "severity": 0.01,
+          "mean_return": 1176.1506692930684,
+          "mean_nominal_reward": 1176.1506692930684
+        },
+        {
+          "severity": 0.02,
+          "mean_return": 1319.6418584825128,
+          "mean_nominal_reward": 1319.6418584825128
+        },
+        {
+          "severity": 0.04,
+          "mean_return": 1102.0484445624465,
+          "mean_nominal_reward": 1102.0484445624465
+        },
+        {
+          "severity": 0.08,
+          "mean_return": 1434.697114798296,
+          "mean_nominal_reward": 1434.697114798296
+        },
+        {
+          "severity": 0.16,
+          "mean_return": 1022.2700918759641,
+          "mean_nominal_reward": 1022.2700918759641
+        },
+        {
+          "severity": 0.32,
+          "mean_return": 862.6886010227024,
+          "mean_nominal_reward": 862.6886010227024
+        },
+        {
+          "severity": 0.64,
+          "mean_return": 446.9954137680156,
+          "mean_nominal_reward": 446.9954137680156
+        },
+        {
+          "severity": 1.28,
+          "mean_return": 204.1016271118562,
+          "mean_nominal_reward": 204.1016271118562
+        }
+      ]
+    },
+    "ACT": {
+      "noise_factor": "action",
+      "severity_field": "noise_sigma",
+      "severity": 0.16,
+      "status": "selected",
+      "curve": [
+        {
+          "severity": 0.005,
+          "mean_return": 1397.1989162719533,
+          "mean_nominal_reward": 1397.1989162719533
+        },
+        {
+          "severity": 0.01,
+          "mean_return": 1435.9896912853255,
+          "mean_nominal_reward": 1435.9896912853255
+        },
+        {
+          "severity": 0.02,
+          "mean_return": 1139.832385568099,
+          "mean_nominal_reward": 1139.832385568099
+        },
+        {
+          "severity": 0.04,
+          "mean_return": 1166.4495225319488,
+          "mean_nominal_reward": 1166.4495225319488
+        },
+        {
+          "severity": 0.08,
+          "mean_return": 1027.021693062241,
+          "mean_nominal_reward": 1027.021693062241
+        },
+        {
+          "severity": 0.16,
+          "mean_return": 899.1629605851649,
+          "mean_nominal_reward": 899.1629605851649
+        },
+        {
+          "severity": 0.32,
+          "mean_return": 675.4425577263761,
+          "mean_nominal_reward": 675.4425577263761
+        },
+        {
+          "severity": 0.64,
+          "mean_return": 429.83199381223073,
+          "mean_nominal_reward": 429.83199381223073
+        },
+        {
+          "severity": 1.28,
+          "mean_return": 207.77393922047182,
+          "mean_nominal_reward": 207.77393922047182
+        }
+      ]
+    },
+    "REW": {
+      "noise_factor": "reward",
+      "severity_field": "noise_sigma",
+      "severity": null,
+      "status": "did_not_cross",
+      "curve": [
+        {
+          "severity": 0.025,
+          "mean_return": 1154.5306166174514,
+          "mean_nominal_reward": 1154.5938728875738
+        },
+        {
+          "severity": 0.05,
+          "mean_return": 1154.4673603473298,
+          "mean_nominal_reward": 1154.5938728875738
+        },
+        {
+          "severity": 0.1,
+          "mean_return": 1154.3408478070855,
+          "mean_nominal_reward": 1154.5938728875738
+        },
+        {
+          "severity": 0.2,
+          "mean_return": 1154.087822726598,
+          "mean_nominal_reward": 1154.5938728875738
+        },
+        {
+          "severity": 0.4,
+          "mean_return": 1153.5817725656225,
+          "mean_nominal_reward": 1154.5938728875738
+        },
+        {
+          "severity": 0.8,
+          "mean_return": 1152.5696722436717,
+          "mean_nominal_reward": 1154.5938728875738
+        },
+        {
+          "severity": 1.6,
+          "mean_return": 1150.54547159977,
+          "mean_nominal_reward": 1154.5938728875738
+        },
+        {
+          "severity": 3.2,
+          "mean_return": 1146.4970703119666,
+          "mean_nominal_reward": 1154.5938728875738
+        },
+        {
+          "severity": 6.4,
+          "mean_return": 1138.4002677363599,
+          "mean_nominal_reward": 1154.5938728875738
+        }
+      ]
+    },
+    "DYN": {
+      "noise_factor": "robust_force",
+      "severity_field": "robust_force_sigma",
+      "severity": 0.005,
+      "status": "selected",
+      "curve": [
+        {
+          "severity": 0.005,
+          "mean_return": 816.7055992556747,
+          "mean_nominal_reward": 816.7055992556747
+        },
+        {
+          "severity": 0.01,
+          "mean_return": 1135.6663105957737,
+          "mean_nominal_reward": 1135.6663105957737
+        },
+        {
+          "severity": 0.02,
+          "mean_return": 1045.8701160229468,
+          "mean_nominal_reward": 1045.8701160229468
+        },
+        {
+          "severity": 0.04,
+          "mean_return": 1292.3798368935898,
+          "mean_nominal_reward": 1292.3798368935898
+        },
+        {
+          "severity": 0.08,
+          "mean_return": 1298.021288988271,
+          "mean_nominal_reward": 1298.021288988271
+        },
+        {
+          "severity": 0.16,
+          "mean_return": 1202.1047807635487,
+          "mean_nominal_reward": 1202.1047807635487
+        },
+        {
+          "severity": 0.32,
+          "mean_return": 997.389124551463,
+          "mean_nominal_reward": 997.389124551463
+        },
+        {
+          "severity": 0.64,
+          "mean_return": 872.6751103486658,
+          "mean_nominal_reward": 872.6751103486658
+        },
+        {
+          "severity": 1.28,
+          "mean_return": 314.49575167545834,
+          "mean_nominal_reward": 314.49575167545834
+        }
+      ]
+    }
+  }
+}

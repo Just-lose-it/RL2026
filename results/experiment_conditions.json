@@ -1,0 +1,13 @@
+{
+  "environment": "Hopper-v5",
+  "selection": "Smallest grid value at or below 80% of nominal mean in both independent evaluation-seed cohorts",
+  "severities": {
+    "NONE": 0.0,
+    "OBS": 0.32,
+    "ACT": 0.16,
+    "DYN": 0.64
+  },
+  "excluded_families": [
+    "REW"
+  ]
+}
