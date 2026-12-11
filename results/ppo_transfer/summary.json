@@ -1,0 +1,249 @@
+{
+  "protocol": {
+    "steps": 1000000,
+    "eval_seed": 30000,
+    "episodes_per_condition": 20,
+    "train_families": [
+      "OBS",
+      "ACT"
+    ],
+    "test_families": [
+      "NONE",
+      "OBS",
+      "ACT",
+      "DYN"
+    ],
+    "severities": {
+      "NONE": 0.0,
+      "OBS": 0.32,
+      "ACT": 0.16,
+      "DYN": 0.64
+    },
+    "recent_episode_window": 20,
+    "temperature": 1000.0,
+    "uniform_weight_share": 0.2
+  },
+  "pairs": [
+    {
+      "train_seed": 11,
+      "uniform": {
+        "evaluation": {
+          "NONE": {
+            "mean_return": 1373.5957295477401,
+            "fall_rate": 1
+          },
+          "OBS": {
+            "mean_return": 1805.727186082942,
+            "fall_rate": 0.85
+          },
+          "ACT": {
+            "mean_return": 2060.00118082794,
+            "fall_rate": 0.8
+          },
+          "DYN": {
+            "mean_return": 827.1628516578344,
+            "fall_rate": 1
+          }
+        },
+        "metrics": {
+          "NONE": 1373.5957295477401,
+          "OBS": 1805.727186082942,
+          "ACT": 2060.00118082794,
+          "DYN": 827.1628516578344,
+          "worst_seen": 1805.727186082942
+        },
+        "mean_obs_weight": 0.5
+      },
+      "weighted": {
+        "evaluation": {
+          "NONE": {
+            "mean_return": 3135.5081758817905,
+            "fall_rate": 0.15
+          },
+          "OBS": {
+            "mean_return": 1618.029899045347,
+            "fall_rate": 0.7
+          },
+          "ACT": {
+            "mean_return": 1262.2687633630903,
+            "fall_rate": 0.95
+          },
+          "DYN": {
+            "mean_return": 1095.4695599468157,
+            "fall_rate": 0.95
+          }
+        },
+        "metrics": {
+          "NONE": 3135.5081758817905,
+          "OBS": 1618.029899045347,
+          "ACT": 1262.2687633630903,
+          "DYN": 1095.4695599468157,
+          "worst_seen": 1262.2687633630903
+        },
+        "mean_obs_weight": 0.5037294725396919
+      },
+      "weighted_minus_uniform": {
+        "NONE": 1761.9124463340504,
+        "OBS": -187.69728703759483,
+        "ACT": -797.7324174648497,
+        "DYN": 268.3067082889813,
+        "worst_seen": -543.4584227198516
+      }
+    },
+    {
+      "train_seed": 22,
+      "uniform": {
+        "evaluation": {
+          "NONE": {
+            "mean_return": 3276.404890709893,
+            "fall_rate": 0.05
+          },
+          "OBS": {
+            "mean_return": 2805.8088202028976,
+            "fall_rate": 0.6
+          },
+          "ACT": {
+            "mean_return": 1784.407365574584,
+            "fall_rate": 1
+          },
+          "DYN": {
+            "mean_return": 1579.0159782384596,
+            "fall_rate": 0.95
+          }
+        },
+        "metrics": {
+          "NONE": 3276.404890709893,
+          "OBS": 2805.8088202028976,
+          "ACT": 1784.407365574584,
+          "DYN": 1579.0159782384596,
+          "worst_seen": 1784.407365574584
+        },
+        "mean_obs_weight": 0.5
+      },
+      "weighted": {
+        "evaluation": {
+          "NONE": {
+            "mean_return": 2880.9561838083782,
+            "fall_rate": 0
+          },
+          "OBS": {
+            "mean_return": 1512.97208847684,
+            "fall_rate": 1
+          },
+          "ACT": {
+            "mean_return": 1904.495905180395,
+            "fall_rate": 0.9
+          },
+          "DYN": {
+            "mean_return": 2247.986441941414,
+            "fall_rate": 0.65
+          }
+        },
+        "metrics": {
+          "NONE": 2880.9561838083782,
+          "OBS": 1512.97208847684,
+          "ACT": 1904.495905180395,
+          "DYN": 2247.986441941414,
+          "worst_seen": 1512.97208847684
+        },
+        "mean_obs_weight": 0.5164371781219306
+      },
+      "weighted_minus_uniform": {
+        "NONE": -395.4487069015149,
+        "OBS": -1292.8367317260575,
+        "ACT": 120.08853960581109,
+        "DYN": 668.9704637029542,
+        "worst_seen": -271.4352770977439
+      }
+    },
+    {
+      "train_seed": 33,
+      "uniform": {
+        "evaluation": {
+          "NONE": {
+            "mean_return": 1376.424925558761,
+            "fall_rate": 0.95
+          },
+          "OBS": {
+            "mean_return": 2530.5486915536335,
+            "fall_rate": 0.55
+          },
+          "ACT": {
+            "mean_return": 1506.496195183603,
+            "fall_rate": 0.95
+          },
+          "DYN": {
+            "mean_return": 1081.631724856407,
+            "fall_rate": 0.95
+          }
+        },
+        "metrics": {
+          "NONE": 1376.424925558761,
+          "OBS": 2530.5486915536335,
+          "ACT": 1506.496195183603,
+          "DYN": 1081.631724856407,
+          "worst_seen": 1506.496195183603
+        },
+        "mean_obs_weight": 0.5
+      },
+      "weighted": {
+        "evaluation": {
+          "NONE": {
+            "mean_return": 3154.9031997433276,
+            "fall_rate": 0.05
+          },
+          "OBS": {
+            "mean_return": 1653.7108144941421,
+            "fall_rate": 0.95
+          },
+          "ACT": {
+            "mean_return": 1949.8729206478974,
+            "fall_rate": 0.9
+          },
+          "DYN": {
+            "mean_return": 1366.2685895367242,
+            "fall_rate": 1
+          }
+        },
+        "metrics": {
+          "NONE": 3154.9031997433276,
+          "OBS": 1653.7108144941421,
+          "ACT": 1949.8729206478974,
+          "DYN": 1366.2685895367242,
+          "worst_seen": 1653.7108144941421
+        },
+        "mean_obs_weight": 0.48492049866989934
+      },
+      "weighted_minus_uniform": {
+        "NONE": 1778.4782741845665,
+        "OBS": -876.8378770594913,
+        "ACT": 443.3767254642944,
+        "DYN": 284.63686468031733,
+        "worst_seen": 147.2146193105391
+      }
+    }
+  ],
+  "mean_returns": {
+    "uniform": {
+      "NONE": 2008.8085152721314,
+      "OBS": 2380.6948992798243,
+      "ACT": 1783.6349138620424,
+      "DYN": 1162.6035182509004,
+      "worst_seen": 1698.8769156137096
+    },
+    "weighted": {
+      "NONE": 3057.1225198111656,
+      "OBS": 1594.9042673387764,
+      "ACT": 1705.5458630637943,
+      "DYN": 1569.9081971416513,
+      "worst_seen": 1476.3172221113575
+    }
+  },
+  "mean_paired_difference": {
+    "NONE": 1048.314004539034,
+    "OBS": -785.7906319410479,
+    "ACT": -78.08905079824808,
+    "DYN": 407.30467889075095,
+    "worst_seen": -222.55969350235213
+  }
+}
