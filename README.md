@@ -102,3 +102,17 @@ python summarize_ppo_transfer.py runs/ppo-transfer --output runs/ppo-transfer/su
 加权 PPO 在三个训练种子的 DYN 测试中分别提高 268.31、668.97 和 284.64，平均提高约 35%。NONE 的提升出现在三个种子中的两个，OBS 的平均回报下降。结果显示，在这组 Hopper-v5 配置中，针对训练回报的策略损失加权伴随更高的 DYN 迁移回报，以及已见扰动表现的代价。实验只包含三个训练种子、一个留出家族和一个测试强度。
 
 [完整结果与配对差值](results/ppo_transfer/summary.json)可从 [逐回合记录和训练权重](results/ppo_transfer/runs)重新汇总。六个 checkpoint 保存在本机 `runs/ppo-transfer/` 中的对应运行目录。
+
+### DYN 强度扫描
+
+对六个 PPO 对照 checkpoint 做确定性评估，强度为 0 加上原 DYN 九档网格。每个 checkpoint 和强度使用相同的 40 个新种子（40000–40039），共 2,400 回合。绝对回报为逐种子回合均值再跨训练种子取均值。保留率先用每个 checkpoint 的该档均值除以其零扰动均值，再跨三个训练种子取均值。图中浅线为单个训练种子，粗线为方法均值，竖虚线标出原实验强度 0.64。
+
+加权 PPO 的平均绝对回报在全部十档都更高。零扰动均值从 2,265.24 提高到 3,004.71。在 0.64 档，绝对回报从 1,255.82 提高到 1,537.47，三个种子均提高，但平均保留率从 56.96% 降至 51.64%。在 0.08–0.64 的四个网格点，加权组的平均保留率较低。最高档 1.28 时保留率略高（25.38% 对 24.11%），三个种子方向不完全一致。
+
+在 0.64 档，用回报 = 无扰动基线 × 保留率做逐种子对称分解，然后跨种子平均。差值约 +282 分，其中基线项约 +366 分、保留率项约 −84 分。这个算术分解支持零扰动表现是该档绝对收益的主要来源。它无法单独识别训练过程中形成优势的因果机制。
+
+```sh
+python scan_dyn.py --checkpoints runs/ppo-transfer --output runs/dyn-scan
+```
+
+[曲线](results/dyn_scan/dyn_scan.png) · [带分解的汇总](results/dyn_scan/summary.json) · [逐回合数据](results/dyn_scan/episodes.csv)

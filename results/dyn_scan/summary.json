@@ -1,0 +1,793 @@
+{
+  "eval_seeds": [
+    40000,
+    40001,
+    40002,
+    40003,
+    40004,
+    40005,
+    40006,
+    40007,
+    40008,
+    40009,
+    40010,
+    40011,
+    40012,
+    40013,
+    40014,
+    40015,
+    40016,
+    40017,
+    40018,
+    40019,
+    40020,
+    40021,
+    40022,
+    40023,
+    40024,
+    40025,
+    40026,
+    40027,
+    40028,
+    40029,
+    40030,
+    40031,
+    40032,
+    40033,
+    40034,
+    40035,
+    40036,
+    40037,
+    40038,
+    40039
+  ],
+  "train_seeds": [
+    11,
+    22,
+    33
+  ],
+  "severity_grid": [
+    0.0,
+    0.005,
+    0.01,
+    0.02,
+    0.04,
+    0.08,
+    0.16,
+    0.32,
+    0.64,
+    1.28
+  ],
+  "runs": [
+    {
+      "method": "uniform",
+      "train_seed": 11,
+      "training_steps": 1000000,
+      "checkpoint_sha256": "2238edd39c3d0b4541b125a3cfa570a01e2ec85428a1142695c76b0946be2500",
+      "curve": [
+        {
+          "sigma": 0.0,
+          "mean_return": 1574.0182748349039,
+          "retention": 1.0
+        },
+        {
+          "sigma": 0.005,
+          "mean_return": 1520.0085532876033,
+          "retention": 0.9656867252364236
+        },
+        {
+          "sigma": 0.01,
+          "mean_return": 1641.8772188280775,
+          "retention": 1.0431119162198363
+        },
+        {
+          "sigma": 0.02,
+          "mean_return": 1563.470599621849,
+          "retention": 0.9932988864349995
+        },
+        {
+          "sigma": 0.04,
+          "mean_return": 1516.506284156028,
+          "retention": 0.9634616753830839
+        },
+        {
+          "sigma": 0.08,
+          "mean_return": 1765.2845776189358,
+          "retention": 1.1215146646274443
+        },
+        {
+          "sigma": 0.16,
+          "mean_return": 1812.5878325091667,
+          "retention": 1.1515672095352807
+        },
+        {
+          "sigma": 0.32,
+          "mean_return": 1478.5438387869704,
+          "retention": 0.9393435021852287
+        },
+        {
+          "sigma": 0.64,
+          "mean_return": 940.4710210236668,
+          "retention": 0.5974968880982727
+        },
+        {
+          "sigma": 1.28,
+          "mean_return": 341.1256907239108,
+          "retention": 0.21672282728718056
+        }
+      ]
+    },
+    {
+      "method": "uniform",
+      "train_seed": 22,
+      "training_steps": 1000000,
+      "checkpoint_sha256": "fe284c13a0849c2800808990ac8dba8827bfa1f8599ba7089da678270fe0f7f2",
+      "curve": [
+        {
+          "sigma": 0.0,
+          "mean_return": 3268.1077340572797,
+          "retention": 1.0
+        },
+        {
+          "sigma": 0.005,
+          "mean_return": 3198.978937723898,
+          "retention": 0.9788474548702959
+        },
+        {
+          "sigma": 0.01,
+          "mean_return": 3284.2242545215327,
+          "retention": 1.004931453237083
+        },
+        {
+          "sigma": 0.02,
+          "mean_return": 3214.8949024351996,
+          "retention": 0.9837175405609969
+        },
+        {
+          "sigma": 0.04,
+          "mean_return": 3168.137652567508,
+          "retention": 0.9694104082163593
+        },
+        {
+          "sigma": 0.08,
+          "mean_return": 3126.371081425226,
+          "retention": 0.9566303610021781
+        },
+        {
+          "sigma": 0.16,
+          "mean_return": 2834.8418164567547,
+          "retention": 0.8674260603206506
+        },
+        {
+          "sigma": 0.32,
+          "mean_return": 2234.926094104936,
+          "retention": 0.6838593693881466
+        },
+        {
+          "sigma": 0.64,
+          "mean_return": 1630.6809739339892,
+          "retention": 0.4989679369931715
+        },
+        {
+          "sigma": 1.28,
+          "mean_return": 938.0813278499336,
+          "retention": 0.28704112721685815
+        }
+      ]
+    },
+    {
+      "method": "uniform",
+      "train_seed": 33,
+      "training_steps": 1000000,
+      "checkpoint_sha256": "e034026bd7481deb9d742155b91e24398ca02ff8a591f6e57a700ab049bf4df0",
+      "curve": [
+        {
+          "sigma": 0.0,
+          "mean_return": 1953.598804272919,
+          "retention": 1.0
+        },
+        {
+          "sigma": 0.005,
+          "mean_return": 1966.840426846283,
+          "retention": 1.0067780664814094
+        },
+        {
+          "sigma": 0.01,
+          "mean_return": 1627.7408255572198,
+          "retention": 0.8332011782547258
+        },
+        {
+          "sigma": 0.02,
+          "mean_return": 1788.4809949407093,
+          "retention": 0.9154801850968256
+        },
+        {
+          "sigma": 0.04,
+          "mean_return": 1994.6213950826998,
+          "retention": 1.0209984725216128
+        },
+        {
+          "sigma": 0.08,
+          "mean_return": 2244.693521061625,
+          "retention": 1.1490043483605856
+        },
+        {
+          "sigma": 0.16,
+          "mean_return": 2068.6069695568817,
+          "retention": 1.0588698995067034
+        },
+        {
+          "sigma": 0.32,
+          "mean_return": 1972.7121511088894,
+          "retention": 1.009783660183537
+        },
+        {
+          "sigma": 0.64,
+          "mean_return": 1196.318671436653,
+          "retention": 0.6123666071150637
+        },
+        {
+          "sigma": 1.28,
+          "mean_return": 428.8453506400374,
+          "retention": 0.2195155677317498
+        }
+      ]
+    },
+    {
+      "method": "weighted",
+      "train_seed": 11,
+      "training_steps": 1000000,
+      "checkpoint_sha256": "060b1090136feaa9613bd35d8d6f85219a0c5739c1650bd0c8527f10ac00507f",
+      "curve": [
+        {
+          "sigma": 0.0,
+          "mean_return": 3178.2445524823574,
+          "retention": 1.0
+        },
+        {
+          "sigma": 0.005,
+          "mean_return": 2975.819086652339,
+          "retention": 0.9363090339691089
+        },
+        {
+          "sigma": 0.01,
+          "mean_return": 3138.604858774127,
+          "retention": 0.9875278025168737
+        },
+        {
+          "sigma": 0.02,
+          "mean_return": 3040.6197206235415,
+          "retention": 0.9566978470076116
+        },
+        {
+          "sigma": 0.04,
+          "mean_return": 2995.1131373852354,
+          "retention": 0.9423796966932303
+        },
+        {
+          "sigma": 0.08,
+          "mean_return": 2994.0709907929595,
+          "retention": 0.9420517966291959
+        },
+        {
+          "sigma": 0.16,
+          "mean_return": 2789.899986184887,
+          "retention": 0.8778116158512235
+        },
+        {
+          "sigma": 0.32,
+          "mean_return": 2030.3589891453764,
+          "retention": 0.6388303214614405
+        },
+        {
+          "sigma": 0.64,
+          "mean_return": 1214.3474448695865,
+          "retention": 0.3820811850117463
+        },
+        {
+          "sigma": 1.28,
+          "mean_return": 414.73669836880356,
+          "retention": 0.1304923807845041
+        }
+      ]
+    },
+    {
+      "method": "weighted",
+      "train_seed": 22,
+      "training_steps": 1000000,
+      "checkpoint_sha256": "ee67736681d7433b32367f9751907ffc7a06db6e0c82bcf4b22c985f4815251a",
+      "curve": [
+        {
+          "sigma": 0.0,
+          "mean_return": 2883.0576920492813,
+          "retention": 1.0
+        },
+        {
+          "sigma": 0.005,
+          "mean_return": 2810.093681882397,
+          "retention": 0.974692143564071
+        },
+        {
+          "sigma": 0.01,
+          "mean_return": 2824.9759463799173,
+          "retention": 0.9798541160554858
+        },
+        {
+          "sigma": 0.02,
+          "mean_return": 2883.961567442782,
+          "retention": 1.000313512766669
+        },
+        {
+          "sigma": 0.04,
+          "mean_return": 2876.6241755600836,
+          "retention": 0.9977685092785553
+        },
+        {
+          "sigma": 0.08,
+          "mean_return": 2872.4138617394924,
+          "retention": 0.9963081452240301
+        },
+        {
+          "sigma": 0.16,
+          "mean_return": 2789.0270401197326,
+          "retention": 0.967385095279619
+        },
+        {
+          "sigma": 0.32,
+          "mean_return": 2826.8988702636298,
+          "retention": 0.9805210898344064
+        },
+        {
+          "sigma": 0.64,
+          "mean_return": 2005.2723502240144,
+          "retention": 0.6955366712757884
+        },
+        {
+          "sigma": 1.28,
+          "mean_return": 925.3656261656758,
+          "retention": 0.3209667391386555
+        }
+      ]
+    },
+    {
+      "method": "weighted",
+      "train_seed": 33,
+      "training_steps": 1000000,
+      "checkpoint_sha256": "1cd012d7b32d5c496773323b8c724e61d8424ae5ff663943755bb8e088bf7e98",
+      "curve": [
+        {
+          "sigma": 0.0,
+          "mean_return": 2952.8214307672447,
+          "retention": 1.0
+        },
+        {
+          "sigma": 0.005,
+          "mean_return": 3120.6034021493333,
+          "retention": 1.0568209000496496
+        },
+        {
+          "sigma": 0.01,
+          "mean_return": 3077.2067986655584,
+          "retention": 1.0421242431398887
+        },
+        {
+          "sigma": 0.02,
+          "mean_return": 2930.8717604167286,
+          "retention": 0.9925665432654311
+        },
+        {
+          "sigma": 0.04,
+          "mean_return": 2808.6881759499506,
+          "retention": 0.9511879542340482
+        },
+        {
+          "sigma": 0.08,
+          "mean_return": 2810.7661389163686,
+          "retention": 0.9518916754089104
+        },
+        {
+          "sigma": 0.16,
+          "mean_return": 2492.2357908803197,
+          "retention": 0.8440184580456499
+        },
+        {
+          "sigma": 0.32,
+          "mean_return": 1707.4017951683406,
+          "retention": 0.5782272430624763
+        },
+        {
+          "sigma": 0.64,
+          "mean_return": 1392.7819682085142,
+          "retention": 0.47167835944844844
+        },
+        {
+          "sigma": 1.28,
+          "mean_return": 915.1390019653525,
+          "retention": 0.30992019782502317
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "sigma": 0.0,
+      "uniform": {
+        "mean_return": 2265.2416043883677,
+        "retention": 1.0
+      },
+      "weighted": {
+        "mean_return": 3004.7078917662943,
+        "retention": 1.0
+      },
+      "return_difference": 739.466287377927,
+      "retention_difference": 0.0,
+      "baseline_component": 739.466287377927,
+      "retention_component": 0.0,
+      "pairs": [
+        {
+          "train_seed": 11,
+          "return_difference": 1604.2262776474536,
+          "retention_difference": 0.0,
+          "baseline_component": 1604.2262776474536,
+          "retention_component": 0.0
+        },
+        {
+          "train_seed": 22,
+          "return_difference": -385.0500420079984,
+          "retention_difference": 0.0,
+          "baseline_component": -385.0500420079984,
+          "retention_component": 0.0
+        },
+        {
+          "train_seed": 33,
+          "return_difference": 999.2226264943256,
+          "retention_difference": 0.0,
+          "baseline_component": 999.2226264943256,
+          "retention_component": 0.0
+        }
+      ]
+    },
+    {
+      "sigma": 0.005,
+      "uniform": {
+        "mean_return": 2228.6093059525947,
+        "retention": 0.9837707488627097
+      },
+      "weighted": {
+        "mean_return": 2968.8387235613563,
+        "retention": 0.9892740258609432
+      },
+      "return_difference": 740.2294176087618,
+      "retention_difference": 0.005503276998233497,
+      "baseline_component": 726.8359753030388,
+      "retention_component": 13.393442305722909,
+      "pairs": [
+        {
+          "train_seed": 11,
+          "return_difference": 1455.8105333647359,
+          "retention_difference": -0.02937769126731471,
+          "baseline_component": 1525.6157884457668,
+          "retention_component": -69.8052550810313
+        },
+        {
+          "train_seed": 22,
+          "return_difference": -388.885255841501,
+          "retention_difference": -0.004155311306224929,
+          "baseline_component": -376.1052522207206,
+          "retention_component": -12.780003620780239
+        },
+        {
+          "train_seed": 33,
+          "return_difference": 1153.7629753030503,
+          "retention_difference": 0.05004283356824013,
+          "baseline_component": 1030.9973896840704,
+          "retention_component": 122.76558561898027
+        }
+      ]
+    },
+    {
+      "sigma": 0.01,
+      "uniform": {
+        "mean_return": 2184.61409963561,
+        "retention": 0.9604148492372151
+      },
+      "weighted": {
+        "mean_return": 3013.5958679398677,
+        "retention": 1.0031687205707494
+      },
+      "return_difference": 828.9817683042576,
+      "retention_difference": 0.04275387133353433,
+      "baseline_component": 727.8719039160994,
+      "retention_component": 101.10986438815821,
+      "pairs": [
+        {
+          "train_seed": 11,
+          "return_difference": 1496.7276399460495,
+          "retention_difference": -0.05558411370296268,
+          "baseline_component": 1628.802798616032,
+          "retention_component": -132.07515866998278
+        },
+        {
+          "train_seed": 22,
+          "return_difference": -459.2483081416153,
+          "retention_difference": -0.025077337181597215,
+          "baseline_component": -382.12088341648627,
+          "retention_component": -77.12742472512868
+        },
+        {
+          "train_seed": 33,
+          "return_difference": 1449.4659731083386,
+          "retention_difference": 0.20892306488516288,
+          "baseline_component": 936.9337965487523,
+          "retention_component": 512.5321765595861
+        }
+      ]
+    },
+    {
+      "sigma": 0.02,
+      "uniform": {
+        "mean_return": 2188.948832332586,
+        "retention": 0.964165537364274
+      },
+      "weighted": {
+        "mean_return": 2951.817682827684,
+        "retention": 0.9831926343465706
+      },
+      "return_difference": 762.8688504950981,
+      "retention_difference": 0.019027096982296543,
+      "baseline_component": 711.8080373457303,
+      "retention_component": 51.06081314936765,
+      "pairs": [
+        {
+          "train_seed": 11,
+          "return_difference": 1477.1491210016925,
+          "retention_difference": -0.036601039427387905,
+          "baseline_component": 1564.1180005576668,
+          "retention_component": -86.9688795559745
+        },
+        {
+          "train_seed": 22,
+          "return_difference": -330.9333349924177,
+          "retention_difference": 0.016595972205671994,
+          "baseline_component": -381.9756202144955,
+          "retention_component": 51.04228522207751
+        },
+        {
+          "train_seed": 33,
+          "return_difference": 1142.3907654760194,
+          "retention_difference": 0.07708635816860554,
+          "baseline_component": 953.2817316940196,
+          "retention_component": 189.10903378199993
+        }
+      ]
+    },
+    {
+      "sigma": 0.04,
+      "uniform": {
+        "mean_return": 2226.4217772687452,
+        "retention": 0.9846235187070187
+      },
+      "weighted": {
+        "mean_return": 2893.47516296509,
+        "retention": 0.9637787200686113
+      },
+      "return_difference": 667.0533856963445,
+      "retention_difference": -0.02084479863840738,
+      "baseline_component": 711.765297762181,
+      "retention_component": -44.71191206583636,
+      "pairs": [
+        {
+          "train_seed": 11,
+          "return_difference": 1478.6068532292074,
+          "retention_difference": -0.02108197868985362,
+          "baseline_component": 1528.7004050562507,
+          "retention_component": -50.09355182704301
+        },
+        {
+          "train_seed": 22,
+          "return_difference": -291.5134770074246,
+          "retention_difference": 0.02835810106219605,
+          "baseline_component": -378.73116240933285,
+          "retention_component": 87.21768540190806
+        },
+        {
+          "train_seed": 33,
+          "return_difference": 814.0667808672508,
+          "retention_difference": -0.06981051828756457,
+          "baseline_component": 985.3266506396252,
+          "retention_component": -171.25986977237412
+        }
+      ]
+    },
+    {
+      "sigma": 0.08,
+      "uniform": {
+        "mean_return": 2378.783060035262,
+        "retention": 1.075716457996736
+      },
+      "weighted": {
+        "mean_return": 2892.4169971496067,
+        "retention": 0.9634172057540454
+      },
+      "return_difference": 513.6339371143447,
+      "retention_difference": -0.11229925224269055,
+      "baseline_component": 776.285221970145,
+      "retention_component": -262.6512848558002,
+      "pairs": [
+        {
+          "train_seed": 11,
+          "return_difference": 1228.7864131740237,
+          "retention_difference": -0.1794628679982484,
+          "baseline_component": 1655.213771409934,
+          "retention_component": -426.4273582359102
+        },
+        {
+          "train_seed": 22,
+          "return_difference": -253.95721968573343,
+          "retention_difference": 0.039677784221851975,
+          "baseline_component": -375.98952693071953,
+          "retention_component": 122.03230724498616
+        },
+        {
+          "train_seed": 33,
+          "return_difference": 566.0726178547438,
+          "retention_difference": -0.19711267295167523,
+          "baseline_component": 1049.6314214312206,
+          "retention_component": -483.55880357647663
+        }
+      ]
+    },
+    {
+      "sigma": 0.16,
+      "uniform": {
+        "mean_return": 2238.678872840934,
+        "retention": 1.025954389787545
+      },
+      "weighted": {
+        "mean_return": 2690.3876057283132,
+        "retention": 0.8964050563921642
+      },
+      "return_difference": 451.70873288737874,
+      "retention_difference": -0.12954933339538077,
+      "baseline_component": 741.7496381674437,
+      "retention_component": -290.040905280065,
+      "pairs": [
+        {
+          "train_seed": 11,
+          "return_difference": 977.3121536757203,
+          "retention_difference": -0.2737555936840572,
+          "baseline_component": 1627.7914194931768,
+          "retention_component": -650.4792658174566
+        },
+        {
+          "train_seed": 22,
+          "return_difference": -45.81477633702207,
+          "retention_difference": 0.0999590349589684,
+          "baseline_component": -353.247056270314,
+          "retention_component": 307.4322799332918
+        },
+        {
+          "train_seed": 33,
+          "return_difference": 423.62882132343793,
+          "retention_difference": -0.2148514414610535,
+          "baseline_component": 950.704551279468,
+          "retention_component": -527.07572995603
+        }
+      ]
+    },
+    {
+      "sigma": 0.32,
+      "uniform": {
+        "mean_return": 1895.3940280002653,
+        "retention": 0.8776621772523041
+      },
+      "weighted": {
+        "mean_return": 2188.2198848591156,
+        "retention": 0.7325262181194411
+      },
+      "return_difference": 292.82585685885033,
+      "retention_difference": -0.14513595913286303,
+      "baseline_component": 579.6090964152528,
+      "retention_component": -286.7832395564025,
+      "pairs": [
+        {
+          "train_seed": 11,
+          "return_difference": 551.8151503584061,
+          "retention_difference": -0.3005131807237882,
+          "baseline_component": 1265.8739592946724,
+          "retention_component": -714.0588089362664
+        },
+        {
+          "train_seed": 22,
+          "return_difference": 591.9727761586937,
+          "retention_difference": 0.2966617204462598,
+          "baseline_component": -320.43488287046785,
+          "retention_component": 912.4076590291617
+        },
+        {
+          "train_seed": 33,
+          "return_difference": -265.3103559405488,
+          "retention_difference": -0.43155641712106074,
+          "baseline_component": 793.3882128215539,
+          "retention_component": -1058.698568762103
+        }
+      ]
+    },
+    {
+      "sigma": 0.64,
+      "uniform": {
+        "mean_return": 1255.8235554647697,
+        "retention": 0.5696104774021693
+      },
+      "weighted": {
+        "mean_return": 1537.4672544340383,
+        "retention": 0.5164320719119944
+      },
+      "return_difference": 281.6436989692687,
+      "retention_difference": -0.05317840549017492,
+      "baseline_component": 365.7871825041977,
+      "retention_component": -84.14348353492902,
+      "pairs": [
+        {
+          "train_seed": 11,
+          "return_difference": 273.8764238459197,
+          "retention_difference": -0.2154157030865264,
+          "baseline_component": 785.7324429451754,
+          "retention_component": -511.85601909925583
+        },
+        {
+          "train_seed": 22,
+          "return_difference": 374.5913762900252,
+          "retention_difference": 0.19656873428261695,
+          "baseline_component": -229.97202479635533,
+          "retention_component": 604.5634010863805
+        },
+        {
+          "train_seed": 33,
+          "return_difference": 196.46329677186122,
+          "retention_difference": -0.1406882476666153,
+          "baseline_component": 541.601129363773,
+          "retention_component": -345.1378325919117
+        }
+      ]
+    },
+    {
+      "sigma": 1.28,
+      "uniform": {
+        "mean_return": 569.3507897379606,
+        "retention": 0.24109317407859618
+      },
+      "weighted": {
+        "mean_return": 751.7471088332773,
+        "retention": 0.2537931059160609
+      },
+      "return_difference": 182.3963190953167,
+      "retention_difference": 0.012699931837464743,
+      "baseline_component": 141.98708375428558,
+      "retention_component": 40.40923534103109,
+      "pairs": [
+        {
+          "train_seed": 11,
+          "return_difference": 73.61100764489277,
+          "retention_difference": -0.08623044650267647,
+          "baseline_component": 278.5058803937124,
+          "retention_component": -204.89487274881958
+        },
+        {
+          "train_seed": 22,
+          "return_difference": -12.715701684257738,
+          "retention_difference": 0.03392561192179733,
+          "baseline_component": -117.056727240692,
+          "retention_component": 104.34102555643415
+        },
+        {
+          "train_seed": 33,
+          "return_difference": 486.29365132531507,
+          "retention_difference": 0.09040463009327337,
+          "baseline_component": 264.51209810983636,
+          "retention_component": 221.7815532154787
+        }
+      ]
+    }
+  ]
+}
