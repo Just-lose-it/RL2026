@@ -68,3 +68,21 @@ python calibrate.py --checkpoint results/reference.zip --episodes 20 --eval-seed
 3. REW 的加性零均值噪声只改变策略收到的奖励。在固定、无历史奖励输入的策略下，同 seed 的真实轨迹与无扰动轨迹相同，因此不能把带噪回报的有限样本下降解读为控制能力下降。CSV 同时保留 `nominal_reward_sum` 供复核。未通过校准的家族会减少可校准的矩阵规模，报告里要标明实际覆盖。
 
 正式评估逐回合建议固定字段 `train_family`、`test_family`、`train_seed`、`eval_seed`、`episode_return`、`nominal_reward_sum`、`terminated`、`truncated`、`end_torso_height`、`gait_regularity` 和 `gait_detected`。使用 `info["clean_torso_height"]` 和 `info["clean_root_angle"]` 计算诊断。Hopper 的 unhealthy termination 可计入跌倒，单纯时限截断不计入。回报按测试条件交付的奖励累加，同时单列未叠加奖励噪声的回报。对同一个训练 seed，各单元格复用 evaluation seed 配对方案，便于下游计算置信区间。
+
+## PPO 更新权重对照
+
+研究问题是给近期回报较低的扰动增加策略更新权重，能否改善向未见动力学扰动的迁移。两组共享 PPO 网络、超参数、训练步数和采样比例，每次更新都从 OBS 和 ACT 各收集 500 个转移。PPO 的 minibatch 优势标准化先照常计算，再把每个样本的 clipped surrogate 贡献乘以其家族权重的两倍。值函数和熵损失保持等权。
+
+- `uniform` 的两个权重始终为 0.5。
+- `weighted` 使用每个家族最近最多 20 个完整训练回合的平均回报。对负均值除以 1,000 后做 softmax，再混入 20% 的均匀权重。两类都有完整回合后开始加权。
+
+预定的训练种子为 11、22、33，每次 100 万步。每个训练种子的两种方法复用 30,000 至 30,019 的评估种子，分别评估 NONE、OBS、ACT 和 DYN。DYN 不参与训练、权重计算和模型选择。主指标是 DYN 平均回报的配对差值，辅助指标是 NONE 和两个已见扰动中表现较差一项的平均回报。该实验比较一个固定的加权规则，只覆盖 Hopper-v5 上一个预先留出的扰动家族。
+
+```sh
+for seed in 11 22 33; do
+  for method in uniform weighted; do
+    python ppo_transfer.py --method "${method}" --seed "${seed}" --output "runs/ppo-transfer/${method}-${seed}"
+  done
+done
+python summarize_ppo_transfer.py runs/ppo-transfer --output runs/ppo-transfer/summary.json
+```
