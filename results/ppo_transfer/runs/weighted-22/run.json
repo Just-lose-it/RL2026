@@ -1,0 +1,26 @@
+{
+  "method": "weighted",
+  "train_seed": 22,
+  "steps": 1000000,
+  "eval_seed": 30000,
+  "episodes_per_condition": 20,
+  "train_families": [
+    "OBS",
+    "ACT"
+  ],
+  "test_families": [
+    "NONE",
+    "OBS",
+    "ACT",
+    "DYN"
+  ],
+  "severities": {
+    "NONE": 0.0,
+    "OBS": 0.32,
+    "ACT": 0.16,
+    "DYN": 0.64
+  },
+  "recent_episode_window": 20,
+  "temperature": 1000.0,
+  "uniform_weight_share": 0.2
+}
