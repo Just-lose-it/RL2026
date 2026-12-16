@@ -1,0 +1,115 @@
+{
+  "families": [
+    "NONE",
+    "OBS"
+  ],
+  "train_seeds": [
+    11
+  ],
+  "episodes_per_condition": 20,
+  "eval_seeds": [
+    40000,
+    40001,
+    40002,
+    40003,
+    40004,
+    40005,
+    40006,
+    40007,
+    40008,
+    40009,
+    40010,
+    40011,
+    40012,
+    40013,
+    40014,
+    40015,
+    40016,
+    40017,
+    40018,
+    40019
+  ],
+  "matrix": {
+    "NONE": {
+      "NONE": 1264.3474187183444,
+      "OBS": 707.4129587737397
+    },
+    "OBS": {
+      "NONE": 1017.9205638865494,
+      "OBS": 1097.4725143726125
+    }
+  },
+  "per_seed": {
+    "NONE": {
+      "NONE": {
+        "11": {
+          "mean_return": 1264.3474187183444,
+          "mean_nominal_reward": 1264.3474187183444,
+          "fall_rate": 0.9,
+          "mean_end_torso_height": 0.785027087125406,
+          "mean_gait_regularity": 0.18997466348660252,
+          "gait_detected_rate": 0.05
+        }
+      },
+      "OBS": {
+        "11": {
+          "mean_return": 707.4129587737397,
+          "mean_nominal_reward": 707.4129587737397,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.8755857761529441,
+          "mean_gait_regularity": 0.12881872118920298,
+          "gait_detected_rate": 0.05
+        }
+      }
+    },
+    "OBS": {
+      "NONE": {
+        "11": {
+          "mean_return": 1017.9205638865494,
+          "mean_nominal_reward": 1017.9205638865494,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.7829748109216017,
+          "mean_gait_regularity": 0.1401985326965871,
+          "gait_detected_rate": 0.1
+        }
+      },
+      "OBS": {
+        "11": {
+          "mean_return": 1097.4725143726125,
+          "mean_nominal_reward": 1097.4725143726125,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.7759580423246579,
+          "mean_gait_regularity": 0.10366095947292223,
+          "gait_detected_rate": 0
+        }
+      }
+    }
+  },
+  "transfer_ratios": [],
+  "negative_transfer": [],
+  "confidence_intervals": {
+    "cells": {
+      "NONE->NONE": {
+        "low": 1264.3474187183444,
+        "high": 1264.3474187183444,
+        "valid": 10000
+      },
+      "NONE->OBS": {
+        "low": 707.4129587737397,
+        "high": 707.4129587737397,
+        "valid": 10000
+      },
+      "OBS->NONE": {
+        "low": 1017.9205638865494,
+        "high": 1017.9205638865494,
+        "valid": 10000
+      },
+      "OBS->OBS": {
+        "low": 1097.4725143726125,
+        "high": 1097.4725143726125,
+        "valid": 10000
+      }
+    },
+    "transfer_ratios": {}
+  }
+}
