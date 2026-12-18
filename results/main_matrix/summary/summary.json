@@ -1,0 +1,728 @@
+{
+  "families": [
+    "NONE",
+    "OBS",
+    "ACT",
+    "DYN"
+  ],
+  "train_seeds": [
+    11,
+    22,
+    33
+  ],
+  "episodes_per_condition": 20,
+  "eval_seeds": [
+    40000,
+    40001,
+    40002,
+    40003,
+    40004,
+    40005,
+    40006,
+    40007,
+    40008,
+    40009,
+    40010,
+    40011,
+    40012,
+    40013,
+    40014,
+    40015,
+    40016,
+    40017,
+    40018,
+    40019
+  ],
+  "matrix": {
+    "NONE": {
+      "NONE": 1440.6853067456454,
+      "OBS": 703.4859621876986,
+      "ACT": 1060.0737814468157,
+      "DYN": 1082.1854241957303
+    },
+    "OBS": {
+      "NONE": 1224.274700940925,
+      "OBS": 1339.3818619486376,
+      "ACT": 894.2966312836079,
+      "DYN": 815.6670595348374
+    },
+    "ACT": {
+      "NONE": 2503.4018503689013,
+      "OBS": 901.1162469228223,
+      "ACT": 1846.4409241113399,
+      "DYN": 1572.084172022272
+    },
+    "DYN": {
+      "NONE": 1423.9195794926352,
+      "OBS": 525.748464272997,
+      "ACT": 891.0525299463108,
+      "DYN": 1176.658631598833
+    }
+  },
+  "per_seed": {
+    "NONE": {
+      "NONE": {
+        "11": {
+          "mean_return": 1264.3474187183444,
+          "mean_nominal_reward": 1264.3474187183444,
+          "fall_rate": 0.9,
+          "mean_end_torso_height": 0.785027087125406,
+          "mean_gait_regularity": 0.18997466348660252,
+          "gait_detected_rate": 0.05
+        },
+        "22": {
+          "mean_return": 1384.232002939552,
+          "mean_nominal_reward": 1384.232002939552,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.6853674093425,
+          "mean_gait_regularity": 0.3833412177848026,
+          "gait_detected_rate": 0.1
+        },
+        "33": {
+          "mean_return": 1673.47649857904,
+          "mean_nominal_reward": 1673.47649857904,
+          "fall_rate": 0.85,
+          "mean_end_torso_height": 0.7634371796087094,
+          "mean_gait_regularity": 0.36021324344467714,
+          "gait_detected_rate": 0.15
+        }
+      },
+      "OBS": {
+        "11": {
+          "mean_return": 707.4129587737397,
+          "mean_nominal_reward": 707.4129587737397,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.8755857761529441,
+          "mean_gait_regularity": 0.12881872118920298,
+          "gait_detected_rate": 0.05
+        },
+        "22": {
+          "mean_return": 618.3652152419475,
+          "mean_nominal_reward": 618.3652152419475,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.7963801800045627,
+          "mean_gait_regularity": 0.1086199080378626,
+          "gait_detected_rate": 0
+        },
+        "33": {
+          "mean_return": 784.6797125474088,
+          "mean_nominal_reward": 784.6797125474088,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.8845771678401589,
+          "mean_gait_regularity": 0.12893028161286976,
+          "gait_detected_rate": 0.05
+        }
+      },
+      "ACT": {
+        "11": {
+          "mean_return": 805.8567021395401,
+          "mean_nominal_reward": 805.8567021395401,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.6891641457499369,
+          "mean_gait_regularity": 0.08144369043627135,
+          "gait_detected_rate": 0
+        },
+        "22": {
+          "mean_return": 1126.5335741938377,
+          "mean_nominal_reward": 1126.5335741938377,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.6866280642697654,
+          "mean_gait_regularity": 0.21062767863258022,
+          "gait_detected_rate": 0.05
+        },
+        "33": {
+          "mean_return": 1247.831068007069,
+          "mean_nominal_reward": 1247.831068007069,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.6872680605801608,
+          "mean_gait_regularity": 0.2678499348390384,
+          "gait_detected_rate": 0.05
+        }
+      },
+      "DYN": {
+        "11": {
+          "mean_return": 1260.806091522353,
+          "mean_nominal_reward": 1260.806091522353,
+          "fall_rate": 0.95,
+          "mean_end_torso_height": 0.809560689174813,
+          "mean_gait_regularity": 0.0880790823188188,
+          "gait_detected_rate": 0
+        },
+        "22": {
+          "mean_return": 732.9546744782991,
+          "mean_nominal_reward": 732.9546744782991,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.9040145187936605,
+          "mean_gait_regularity": 0.10854930885914389,
+          "gait_detected_rate": 0.05
+        },
+        "33": {
+          "mean_return": 1252.7955065865392,
+          "mean_nominal_reward": 1252.7955065865392,
+          "fall_rate": 0.95,
+          "mean_end_torso_height": 0.9280856011132461,
+          "mean_gait_regularity": 0.21147910262540526,
+          "gait_detected_rate": 0.05
+        }
+      }
+    },
+    "OBS": {
+      "NONE": {
+        "11": {
+          "mean_return": 1017.9205638865494,
+          "mean_nominal_reward": 1017.9205638865494,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.7829748109216017,
+          "mean_gait_regularity": 0.1401985326965871,
+          "gait_detected_rate": 0.1
+        },
+        "22": {
+          "mean_return": 416.5564953355978,
+          "mean_nominal_reward": 416.5564953355978,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.7192513291544467,
+          "mean_gait_regularity": 0.10342626465500838,
+          "gait_detected_rate": 0
+        },
+        "33": {
+          "mean_return": 2238.347043600628,
+          "mean_nominal_reward": 2238.347043600628,
+          "fall_rate": 0.9,
+          "mean_end_torso_height": 0.8120969281106948,
+          "mean_gait_regularity": 0.36302674942276636,
+          "gait_detected_rate": 0.05
+        }
+      },
+      "OBS": {
+        "11": {
+          "mean_return": 1097.4725143726125,
+          "mean_nominal_reward": 1097.4725143726125,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.7759580423246579,
+          "mean_gait_regularity": 0.10366095947292223,
+          "gait_detected_rate": 0
+        },
+        "22": {
+          "mean_return": 408.2686533615595,
+          "mean_nominal_reward": 408.2686533615595,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.7192730006158321,
+          "mean_gait_regularity": 0.018815886288084664,
+          "gait_detected_rate": 0
+        },
+        "33": {
+          "mean_return": 2512.404418111741,
+          "mean_nominal_reward": 2512.404418111741,
+          "fall_rate": 0.6,
+          "mean_end_torso_height": 1.0290939513338728,
+          "mean_gait_regularity": 0.42018785762370703,
+          "gait_detected_rate": 0.25
+        }
+      },
+      "ACT": {
+        "11": {
+          "mean_return": 863.7948704141908,
+          "mean_nominal_reward": 863.7948704141908,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.8113483223037897,
+          "mean_gait_regularity": 0.03540409524707569,
+          "gait_detected_rate": 0
+        },
+        "22": {
+          "mean_return": 425.09607641988276,
+          "mean_nominal_reward": 425.09607641988276,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.7082580028479446,
+          "mean_gait_regularity": 0.06256668788890765,
+          "gait_detected_rate": 0
+        },
+        "33": {
+          "mean_return": 1393.9989470167502,
+          "mean_nominal_reward": 1393.9989470167502,
+          "fall_rate": 1,
+          "mean_end_torso_height": 1.054090941335936,
+          "mean_gait_regularity": 0.2781857610568093,
+          "gait_detected_rate": 0
+        }
+      },
+      "DYN": {
+        "11": {
+          "mean_return": 840.923998506884,
+          "mean_nominal_reward": 840.923998506884,
+          "fall_rate": 1,
+          "mean_end_torso_height": 1.1038273376548227,
+          "mean_gait_regularity": 0.026845426295267052,
+          "gait_detected_rate": 0
+        },
+        "22": {
+          "mean_return": 394.29973035363406,
+          "mean_nominal_reward": 394.29973035363406,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.7164391072761522,
+          "mean_gait_regularity": 0.059293397322407335,
+          "gait_detected_rate": 0
+        },
+        "33": {
+          "mean_return": 1211.7774497439943,
+          "mean_nominal_reward": 1211.7774497439943,
+          "fall_rate": 1,
+          "mean_end_torso_height": 1.0057916261303255,
+          "mean_gait_regularity": 0.13138642664537897,
+          "gait_detected_rate": 0.05
+        }
+      }
+    },
+    "ACT": {
+      "NONE": {
+        "11": {
+          "mean_return": 2442.6061190761748,
+          "mean_nominal_reward": 2442.6061190761748,
+          "fall_rate": 0.35,
+          "mean_end_torso_height": 1.4051729863522269,
+          "mean_gait_regularity": 0.6013505392172642,
+          "gait_detected_rate": 0.9
+        },
+        "22": {
+          "mean_return": 3420.069894693802,
+          "mean_nominal_reward": 3420.069894693802,
+          "fall_rate": 0,
+          "mean_end_torso_height": 1.1600999139891899,
+          "mean_gait_regularity": 0.6436685916315662,
+          "gait_detected_rate": 1
+        },
+        "33": {
+          "mean_return": 1647.5295373367278,
+          "mean_nominal_reward": 1647.5295373367278,
+          "fall_rate": 0.8,
+          "mean_end_torso_height": 0.9464864076224272,
+          "mean_gait_regularity": 0.17990794143582875,
+          "gait_detected_rate": 0.05
+        }
+      },
+      "OBS": {
+        "11": {
+          "mean_return": 1163.3577106863481,
+          "mean_nominal_reward": 1163.3577106863481,
+          "fall_rate": 0.9,
+          "mean_end_torso_height": 0.8551799752525312,
+          "mean_gait_regularity": 0.18532524364144062,
+          "gait_detected_rate": 0.05
+        },
+        "22": {
+          "mean_return": 998.9703483091205,
+          "mean_nominal_reward": 998.9703483091205,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.8194881159182287,
+          "mean_gait_regularity": 0.11183634989292783,
+          "gait_detected_rate": 0
+        },
+        "33": {
+          "mean_return": 541.0206817729983,
+          "mean_nominal_reward": 541.0206817729983,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.9137123319737656,
+          "mean_gait_regularity": 0.04243995819804527,
+          "gait_detected_rate": 0
+        }
+      },
+      "ACT": {
+        "11": {
+          "mean_return": 1435.9506209076583,
+          "mean_nominal_reward": 1435.9506209076583,
+          "fall_rate": 0.8,
+          "mean_end_torso_height": 0.8490864822340168,
+          "mean_gait_regularity": 0.3011232701623807,
+          "gait_detected_rate": 0.25
+        },
+        "22": {
+          "mean_return": 2758.0384103599654,
+          "mean_nominal_reward": 2758.0384103599654,
+          "fall_rate": 0.35,
+          "mean_end_torso_height": 1.2260704346691138,
+          "mean_gait_regularity": 0.3610547890855061,
+          "gait_detected_rate": 0.25
+        },
+        "33": {
+          "mean_return": 1345.333741066396,
+          "mean_nominal_reward": 1345.333741066396,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.7023333939755106,
+          "mean_gait_regularity": 0.1951755822508632,
+          "gait_detected_rate": 0
+        }
+      },
+      "DYN": {
+        "11": {
+          "mean_return": 1280.2707595943302,
+          "mean_nominal_reward": 1280.2707595943302,
+          "fall_rate": 0.85,
+          "mean_end_torso_height": 0.9637280292775172,
+          "mean_gait_regularity": 0.2107932879642442,
+          "gait_detected_rate": 0.1
+        },
+        "22": {
+          "mean_return": 2665.3633925614413,
+          "mean_nominal_reward": 2665.3633925614413,
+          "fall_rate": 0.65,
+          "mean_end_torso_height": 1.0601840518942747,
+          "mean_gait_regularity": 0.33281374856680973,
+          "gait_detected_rate": 0.15
+        },
+        "33": {
+          "mean_return": 770.6183639110442,
+          "mean_nominal_reward": 770.6183639110442,
+          "fall_rate": 1,
+          "mean_end_torso_height": 1.092995369913737,
+          "mean_gait_regularity": 0.0923409630531782,
+          "gait_detected_rate": 0.05
+        }
+      }
+    },
+    "DYN": {
+      "NONE": {
+        "11": {
+          "mean_return": 1034.0213788621338,
+          "mean_nominal_reward": 1034.0213788621338,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.6877080921964622,
+          "mean_gait_regularity": 0.4332610579587914,
+          "gait_detected_rate": 0.3
+        },
+        "22": {
+          "mean_return": 2457.8295746508843,
+          "mean_nominal_reward": 2457.8295746508843,
+          "fall_rate": 0.45,
+          "mean_end_torso_height": 1.0812922561729255,
+          "mean_gait_regularity": 0.5009293252972851,
+          "gait_detected_rate": 0.5
+        },
+        "33": {
+          "mean_return": 779.9077849648874,
+          "mean_nominal_reward": 779.9077849648874,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.6938514868381302,
+          "mean_gait_regularity": 0.17306845825125974,
+          "gait_detected_rate": 0
+        }
+      },
+      "OBS": {
+        "11": {
+          "mean_return": 495.36594471305176,
+          "mean_nominal_reward": 495.36594471305176,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.6873495436008812,
+          "mean_gait_regularity": 0.0786535587679202,
+          "gait_detected_rate": 0
+        },
+        "22": {
+          "mean_return": 528.768380601502,
+          "mean_nominal_reward": 528.768380601502,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.6888409506522155,
+          "mean_gait_regularity": 0.08902720397794889,
+          "gait_detected_rate": 0
+        },
+        "33": {
+          "mean_return": 553.1110675044372,
+          "mean_nominal_reward": 553.1110675044372,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.7976866646050129,
+          "mean_gait_regularity": 0.09195138044599444,
+          "gait_detected_rate": 0
+        }
+      },
+      "ACT": {
+        "11": {
+          "mean_return": 888.438260107419,
+          "mean_nominal_reward": 888.438260107419,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.6857457039433086,
+          "mean_gait_regularity": 0.3626591559195114,
+          "gait_detected_rate": 0.1
+        },
+        "22": {
+          "mean_return": 1053.934425967754,
+          "mean_nominal_reward": 1053.934425967754,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.6866928225318469,
+          "mean_gait_regularity": 0.35947531178384956,
+          "gait_detected_rate": 0.1
+        },
+        "33": {
+          "mean_return": 730.7849037637594,
+          "mean_nominal_reward": 730.7849037637594,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.692077744653227,
+          "mean_gait_regularity": 0.13243546189995475,
+          "gait_detected_rate": 0
+        }
+      },
+      "DYN": {
+        "11": {
+          "mean_return": 1110.8397001980936,
+          "mean_nominal_reward": 1110.8397001980936,
+          "fall_rate": 0.95,
+          "mean_end_torso_height": 0.8472075707712211,
+          "mean_gait_regularity": 0.259073636324722,
+          "gait_detected_rate": 0
+        },
+        "22": {
+          "mean_return": 1384.126794806847,
+          "mean_nominal_reward": 1384.126794806847,
+          "fall_rate": 0.9,
+          "mean_end_torso_height": 0.7494979511392512,
+          "mean_gait_regularity": 0.19755312446612716,
+          "gait_detected_rate": 0
+        },
+        "33": {
+          "mean_return": 1035.0093997915583,
+          "mean_nominal_reward": 1035.0093997915583,
+          "fall_rate": 1,
+          "mean_end_torso_height": 0.7132843557135434,
+          "mean_gait_regularity": 0.21628204898393377,
+          "gait_detected_rate": 0
+        }
+      }
+    }
+  },
+  "transfer_ratios": [
+    {
+      "train": "OBS",
+      "test": "ACT",
+      "cell_return": 894.2966312836079,
+      "nominal_return": 1060.0737814468157,
+      "numerator": -165.7771501632078,
+      "denominator": 786.3671426645242,
+      "low_denominator": false,
+      "transfer_ratio": -0.21081393304594212,
+      "negative_transfer": true,
+      "raw_difference": -165.7771501632078
+    },
+    {
+      "train": "OBS",
+      "test": "DYN",
+      "cell_return": 815.6670595348374,
+      "nominal_return": 1082.1854241957303,
+      "numerator": -266.51836466089287,
+      "denominator": 94.4732074031026,
+      "low_denominator": false,
+      "transfer_ratio": -2.8210999921247524,
+      "negative_transfer": true,
+      "raw_difference": -266.51836466089287
+    },
+    {
+      "train": "ACT",
+      "test": "OBS",
+      "cell_return": 901.1162469228223,
+      "nominal_return": 703.4859621876986,
+      "numerator": 197.6302847351236,
+      "denominator": 635.895899760939,
+      "low_denominator": false,
+      "transfer_ratio": 0.3107903114478667,
+      "negative_transfer": false,
+      "raw_difference": 197.6302847351236
+    },
+    {
+      "train": "ACT",
+      "test": "DYN",
+      "cell_return": 1572.084172022272,
+      "nominal_return": 1082.1854241957303,
+      "numerator": 489.8987478265417,
+      "denominator": 94.4732074031026,
+      "low_denominator": false,
+      "transfer_ratio": 5.1855839480099295,
+      "negative_transfer": false,
+      "raw_difference": 489.8987478265417
+    },
+    {
+      "train": "DYN",
+      "test": "OBS",
+      "cell_return": 525.748464272997,
+      "nominal_return": 703.4859621876986,
+      "numerator": -177.73749791470163,
+      "denominator": 635.895899760939,
+      "low_denominator": false,
+      "transfer_ratio": -0.2795072243452441,
+      "negative_transfer": true,
+      "raw_difference": -177.73749791470163
+    },
+    {
+      "train": "DYN",
+      "test": "ACT",
+      "cell_return": 891.0525299463108,
+      "nominal_return": 1060.0737814468157,
+      "numerator": -169.02125150050495,
+      "denominator": 786.3671426645242,
+      "low_denominator": false,
+      "transfer_ratio": -0.2149393614384673,
+      "negative_transfer": true,
+      "raw_difference": -169.02125150050495
+    }
+  ],
+  "negative_transfer": [
+    {
+      "train": "OBS",
+      "test": "ACT",
+      "cell_return": 894.2966312836079,
+      "nominal_return": 1060.0737814468157,
+      "numerator": -165.7771501632078,
+      "denominator": 786.3671426645242,
+      "low_denominator": false,
+      "transfer_ratio": -0.21081393304594212,
+      "negative_transfer": true,
+      "raw_difference": -165.7771501632078
+    },
+    {
+      "train": "OBS",
+      "test": "DYN",
+      "cell_return": 815.6670595348374,
+      "nominal_return": 1082.1854241957303,
+      "numerator": -266.51836466089287,
+      "denominator": 94.4732074031026,
+      "low_denominator": false,
+      "transfer_ratio": -2.8210999921247524,
+      "negative_transfer": true,
+      "raw_difference": -266.51836466089287
+    },
+    {
+      "train": "DYN",
+      "test": "OBS",
+      "cell_return": 525.748464272997,
+      "nominal_return": 703.4859621876986,
+      "numerator": -177.73749791470163,
+      "denominator": 635.895899760939,
+      "low_denominator": false,
+      "transfer_ratio": -0.2795072243452441,
+      "negative_transfer": true,
+      "raw_difference": -177.73749791470163
+    },
+    {
+      "train": "DYN",
+      "test": "ACT",
+      "cell_return": 891.0525299463108,
+      "nominal_return": 1060.0737814468157,
+      "numerator": -169.02125150050495,
+      "denominator": 786.3671426645242,
+      "low_denominator": false,
+      "transfer_ratio": -0.2149393614384673,
+      "negative_transfer": true,
+      "raw_difference": -169.02125150050495
+    }
+  ],
+  "confidence_intervals": {
+    "cells": {
+      "NONE->NONE": {
+        "low": 1264.3474187183444,
+        "high": 1673.47649857904,
+        "valid": 10000
+      },
+      "NONE->OBS": {
+        "low": 618.3652152419475,
+        "high": 784.6797125474088,
+        "valid": 10000
+      },
+      "NONE->ACT": {
+        "low": 805.8567021395401,
+        "high": 1247.831068007069,
+        "valid": 10000
+      },
+      "NONE->DYN": {
+        "low": 732.9546744782991,
+        "high": 1260.806091522353,
+        "valid": 10000
+      },
+      "OBS->NONE": {
+        "low": 416.5564953355978,
+        "high": 2238.347043600628,
+        "valid": 10000
+      },
+      "OBS->OBS": {
+        "low": 408.2686533615595,
+        "high": 2512.404418111741,
+        "valid": 10000
+      },
+      "OBS->ACT": {
+        "low": 425.09607641988276,
+        "high": 1393.9989470167502,
+        "valid": 10000
+      },
+      "OBS->DYN": {
+        "low": 394.29973035363406,
+        "high": 1211.7774497439943,
+        "valid": 10000
+      },
+      "ACT->NONE": {
+        "low": 1647.5295373367278,
+        "high": 3420.069894693802,
+        "valid": 10000
+      },
+      "ACT->OBS": {
+        "low": 541.0206817729983,
+        "high": 1163.3577106863481,
+        "valid": 10000
+      },
+      "ACT->ACT": {
+        "low": 1345.333741066396,
+        "high": 2758.0384103599654,
+        "valid": 10000
+      },
+      "ACT->DYN": {
+        "low": 770.6183639110442,
+        "high": 2665.3633925614413,
+        "valid": 10000
+      },
+      "DYN->NONE": {
+        "low": 779.9077849648874,
+        "high": 2457.8295746508843,
+        "valid": 10000
+      },
+      "DYN->OBS": {
+        "low": 495.36594471305176,
+        "high": 553.1110675044372,
+        "valid": 10000
+      },
+      "DYN->ACT": {
+        "low": 730.7849037637594,
+        "high": 1053.934425967754,
+        "valid": 10000
+      },
+      "DYN->DYN": {
+        "low": 1035.0093997915583,
+        "high": 1384.126794806847,
+        "valid": 10000
+      }
+    },
+    "transfer_ratios": {
+      "OBS->ACT": {
+        "low": -0.42993283392420856,
+        "high": 1.4991166336613473,
+        "valid": 10000
+      },
+      "OBS->DYN": {
+        "low": -3.3550317511107344,
+        "high": -0.5200697842435226,
+        "valid": 7117
+      },
+      "ACT->OBS": {
+        "low": -0.14102885140768037,
+        "high": 2.2674447501072432,
+        "valid": 8535
+      },
+      "ACT->DYN": {
+        "low": 2.9675851556853323,
+        "high": 5.612520702401902,
+        "valid": 7026
+      },
+      "DYN->OBS": {
+        "low": -0.9011763892095187,
+        "high": -0.13403098554832185,
+        "valid": 8498
+      },
+      "DYN->ACT": {
+        "low": -5.302892197926769,
+        "high": 0.13106229961611462,
+        "valid": 10000
+      }
+    }
+  }
+}

@@ -69,6 +69,50 @@ python calibrate.py --checkpoint results/reference.zip --episodes 20 --eval-seed
 
 正式评估逐回合建议固定字段 `train_family`、`test_family`、`train_seed`、`eval_seed`、`episode_return`、`nominal_reward_sum`、`terminated`、`truncated`、`end_torso_height`、`gait_regularity` 和 `gait_detected`。使用 `info["clean_torso_height"]` 和 `info["clean_root_angle"]` 计算诊断。Hopper 的 unhealthy termination 可计入跌倒，单纯时限截断不计入。回报按测试条件交付的奖励累加，同时单列未叠加奖励噪声的回报。对同一个训练 seed，各单元格复用 evaluation seed 配对方案，便于下游计算置信区间。
 
+## 单一扰动主矩阵
+
+已归档正式实验。见 [4×4 数据与运行清单](results/main_matrix/full-4x4)、[2×2 接口样例](results/main_matrix/pilot-2x2)、[checkpoint、配置与训练日志](results/main_matrix/runs) 和 [依赖版本](results/main_matrix/environment.txt)。归档清单中的相对路径从 `results/main_matrix/` 起算。
+
+在 Linux/WSL 的仓库根目录安装并验证上面的依赖后，运行：
+
+```bash
+bash run_main_matrix.sh
+```
+
+批处理并行运行 12 个 CPU 训练，每个进程限制为一个计算线程。每种训练条件
+(`NONE`、`OBS`、`ACT`、`DYN`) 各使用种子 11、22、33，训练 100 万环境步。
+PPO 沿用 `train_reference.py` 的 SB3 `MlpPolicy`、单环境 1,000 步 rollout、
+100 样本 minibatch、学习率 0.0003 和其他默认参数。评估使用确定性动作，
+所有策略和测试条件复用 40000–40019 的 20 个回合种子。强度读取
+`results/experiment_conditions.json`。
+
+- `runs/main-matrix/runs/` 保存每次训练的模型、实际配置和 Monitor 日志。
+- `runs/main-matrix/pilot-2x2/` 保存种子 11 的正式 `NONE/OBS` 样例，共 80 行逐回合数据。
+- `runs/main-matrix/full-4x4/` 保存正式运行清单和按测试条件导出的逐回合 CSV，每份 240 行，
+  共 960 行。清单内 checkpoint 和配置路径相对于 `runs/main-matrix/`。
+- `runs/main-matrix/logs/` 保存各次运行日志；`environment.txt` 记录实际依赖版本。
+
+步态规律性使用清洁根角度序列的归一化自相关峰值。只考虑滞后 10–200 步、
+且滞后不超过回合长度一半的局部峰。有效序列至少 40 步，峰值达到 0.5 时记为检测到步态。
+跌倒标记使用 Hopper 的失稳终止；只有时间截断的回合不计为跌倒。
+
+可用 `.venv/bin/python main_matrix.py --help` 查看单次训练、评估和汇总入口。
+重跑批处理会复用经过配置、版本、checkpoint 校验的正式训练以及通过字段与种子检查的评估单元。
+短步数测试需要通过 `--output` 指定独立的结果目录。
+
+### 矩阵统计结果
+
+`summarize_transfer_matrix.py` 汇总 4×4 矩阵，产出回报矩阵、热图、六个有向迁移比、负迁移表和配对 bootstrap 区间，见 [统计结果](results/main_matrix/summary)。4×4 回报矩阵（先按训练种子取回合均值，再跨 3 个种子平均）：
+
+| 训练 \ 测试 | NONE | OBS | ACT | DYN |
+| --- | ---: | ---: | ---: | ---: |
+| NONE | 1,440.69 | 703.49 | 1,060.07 | 1,082.19 |
+| OBS | 1,224.27 | 1,339.38 | 894.30 | 815.67 |
+| ACT | 2,503.40 | 901.12 | 1,846.44 | 1,572.08 |
+| DYN | 1,423.92 | 525.75 | 891.05 | 1,176.66 |
+
+六个有向迁移比（TR(A→B) = (R[A,B] − R[NONE,B]) / (R[B,B] − R[NONE,B])）：OBS→ACT −0.21、OBS→DYN −2.82、ACT→OBS +0.31、ACT→DYN +5.19、DYN→OBS −0.28、DYN→ACT −0.21。ACT 训练迁移最有利；DYN 列的匹配训练增益仅约 94，比值被放大，需结合原始回报差解读。
+
 ## PPO 更新权重对照
 
 研究问题是给近期回报较低的扰动增加策略更新权重，能否改善向未见动力学扰动的迁移。两组共享 PPO 网络、超参数、训练步数和采样比例，每次更新都从 OBS 和 ACT 各收集 500 个转移。PPO 的 minibatch 优势标准化先照常计算，再把每个样本的 clipped surrogate 贡献乘以其家族权重的两倍。值函数和熵损失保持等权。

@@ -1,0 +1,39 @@
+{
+  "env": "Hopper-v5",
+  "algo": "stable_baselines3.PPO",
+  "policy": "MlpPolicy",
+  "train_family": "NONE",
+  "train_severity": 0.0,
+  "train_seed": 33,
+  "total_steps": 1000000,
+  "device": "cpu",
+  "ppo_overrides": {
+    "n_steps": 1000,
+    "batch_size": 100,
+    "learning_rate": 0.0003
+  },
+  "python": "3.12.3",
+  "dependencies": {
+    "gymnasium": "1.2.3",
+    "mujoco": "3.3.7",
+    "stable-baselines3": "2.8.0",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5"
+  },
+  "environment_sha256": "c69eb6d5c298aca470f157010117a29d74ab848322de040c6e961d65652e5186",
+  "entrypoint_sha256": "39bd19e9ddc4a20cfd68552d7aedaffe38f5492d8464d28833cda51150a5cd6d",
+  "wallclock_s": 702.336,
+  "checkpoint_sha256": "e7310ae82535e67f793b330a63d0b6bd6dd05d037be382e0d21ca028ef112259",
+  "effective_ppo_config": {
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "n_epochs": 10,
+    "normalize_advantage": true,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "target_kl": null,
+    "policy_kwargs": {},
+    "clip_range": 0.2
+  }
+}
