@@ -17,6 +17,8 @@ FIELDS = {
     "MASS": ("torso_mass_and_inertia", "fractional_increase"),
     "PUSH": ("external_force", "impulse_ns"),
     "DAMP": ("joint_damping", "fractional_increase"),
+    "UPHILL": ("slope", "degrees_up"),
+    "DOWNHILL": ("slope", "degrees_down"),
 }
 
 
@@ -28,12 +30,20 @@ class PerturbedHopper(gym.Wrapper):
             raise ValueError("Severity must be finite and nonnegative; NONE requires zero")
         if family == "FRIC" and severity >= 1:
             raise ValueError("FRIC requires a fractional reduction less than one")
+        if family in ("UPHILL", "DOWNHILL") and severity >= 90:
+            raise ValueError("Slope angle must be below 90 degrees")
         super().__init__(gym.make("Hopper-v5"))
         self.family = family
         self.severity = severity
         self._noise = np.random.default_rng()
         self._step_index = 0
         model = self.unwrapped.model
+        if family in ("UPHILL", "DOWNHILL") and severity:
+            # Work in coordinates aligned with the surface. Height, torso angle,
+            # termination and progress all stay relative to the slope.
+            theta = np.deg2rad(severity if family == "UPHILL" else -severity)
+            g = np.linalg.norm(model.opt.gravity)
+            model.opt.gravity[:] = [-g * np.sin(theta), 0, -g * np.cos(theta)]
         self._torso_id = model.body("torso").id if family in ("MASS", "PUSH") else None
         if family == "FRIC" and severity:
             # Both surfaces contribute to the mixed contact friction.
@@ -52,6 +62,9 @@ class PerturbedHopper(gym.Wrapper):
             self._noise = np.random.default_rng(np.random.SeedSequence([seed, 1]))
         return self.env.reset(seed=seed, options=options)
 
+    def _push_due(self):
+        return self._step_index % 100 == 50
+
     def step(self, action):
         noise = 0.0
         if self.family in ("OBS", "ACT", "REW", "DYN") and self.severity:
@@ -62,7 +75,7 @@ class PerturbedHopper(gym.Wrapper):
 
         model = self.unwrapped.model
         self._step_index += 1
-        if self.family == "PUSH" and self.severity and self._step_index % 100 == 50:
+        if self.family == "PUSH" and self.severity and self._push_due():
             # One control interval of backward force yields the specified impulse.
             applied = self.unwrapped.data.xfrc_applied[self._torso_id]
             original_force = applied[0]

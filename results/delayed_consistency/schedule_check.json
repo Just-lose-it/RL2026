@@ -1,0 +1,20 @@
+{
+  "11": {
+    "matched_rollouts": 700,
+    "coefficient_sum": 37.625,
+    "fixed_coefficient": 0.037625,
+    "final_coefficient": 0.25
+  },
+  "22": {
+    "matched_rollouts": 700,
+    "coefficient_sum": 37.625,
+    "fixed_coefficient": 0.037625,
+    "final_coefficient": 0.25
+  },
+  "33": {
+    "matched_rollouts": 700,
+    "coefficient_sum": 37.625,
+    "fixed_coefficient": 0.037625,
+    "final_coefficient": 0.25
+  }
+}
