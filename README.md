@@ -181,3 +181,26 @@ python validate_physical_shifts.py --output runs/physical-shifts
 ```
 
 [对照图](results/physical_shifts/physical_shifts.png) · [逐种子汇总](results/physical_shifts/summary.json) · [逐回合数据](results/physical_shifts/episodes.csv)
+
+### 未见物理变化下的随机强度 PPO
+
+三种方法都在 OBS 和 ACT 上各采 500 步后更新，训练种子为 11、22、33，各 100 万步。随机强度组在每次重置时分别从 U(0, 0.64) 和 U(0, 0.32) 抽取 OBS、ACT 的噪声标准差，回合内固定该值，每步重新采样噪声。等权和加权对照使用固定标准差。每个策略冻结后在 NONE、FRIC、MASS、PUSH、DAMP 下使用相同的 30 个评估种子（62000–62029），共 1,350 回合。
+
+前三个物理扰动沿用探索实验的强度。新增留出条件 DAMP 将三处驱动关节的被动阻尼系数乘以 4。参考策略在两组独立的 20 种子扫描中分别下降 26.7% 和 32.2%，该档是两组都达到 20% 降幅的首档。测试时各策略仅获得常规观测。
+
+| 方法 | 无扰动回报 | 四种变化平均回报 | 平均保留率 | DAMP 回报 |
+| --- | ---: | ---: | ---: | ---: |
+| 等权 PPO | 2,117 | 1,123 | 55.5% | 862 |
+| 加权 PPO | 3,029 | 1,630 | 54.0% | 1,197 |
+| 随机强度 PPO | 1,318 | 712 | 69.8% | 694 |
+
+四类变化等权，保留率先按每个 checkpoint 的无扰动均值归一化。随机强度组在四种变化下的平均绝对回报均低于另外两组。种子 11 的无扰动回报仅 253.5 分，四种变化的平均保留率为 101.3%。仅用种子 22、33 做敏感性分析时，随机强度组平均保留率为 54.0%，等权组为 54.1%，加权组为 59.9%。主表保留所有种子。
+
+```sh
+for seed in 11 22 33; do
+  python randomized_ppo.py --seed "$seed" --output "runs/randomized-ppo/randomized-$seed"
+done
+python evaluate_generalization.py --output runs/generalization
+```
+
+评估需先按前文训练等权和加权的六个 checkpoint。[对照图](results/generalization/generalization.png) · [逐种子汇总](results/generalization/summary.json) · [逐回合数据](results/generalization/episodes.csv)

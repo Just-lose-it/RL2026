@@ -42,23 +42,28 @@ def calibrate_fold(task):
     return family, fold, {"nominal": nominal, "curve": curve}
 
 
-def evaluate_checkpoint(task):
+def evaluate_checkpoint(task, eval_seeds=EVAL_SEEDS):
     method, seed, settings = task
-    directory = "runs/ppo-transfer" if method in ("uniform", "weighted") else "results/main_matrix/runs"
+    if method == "randomized":
+        directory = "runs/randomized-ppo"
+    elif method in ("uniform", "weighted"):
+        directory = "runs/ppo-transfer"
+    else:
+        directory = "results/main_matrix/runs"
     policy = load_policy(Path(directory) / f"{method}-{seed}" / "policy.zip")
     if policy.num_timesteps != 1_000_000 or policy.seed != seed:
         raise ValueError(f"Unexpected checkpoint metadata for {method}-{seed}")
     episodes = []
     for family, severity in settings.items():
         episodes.extend({"method": method, "train_seed": seed, **row}
-                        for row in evaluate(policy, family, severity, EVAL_SEEDS))
+                        for row in evaluate(policy, family, severity, eval_seeds))
     print(f"Evaluated {method}-{seed}, {len(episodes)} episodes", flush=True)
     return episodes
 
 
-def summarize(episodes, settings):
+def summarize(episodes, settings, methods=METHODS):
     outcomes = {}
-    for method in METHODS:
+    for method in methods:
         outcomes[method] = {}
         for family in settings:
             cells = {}
@@ -88,13 +93,15 @@ def plot(outcomes, settings, path):
     families = [family for family in settings if family != "NONE"]
     figure, axes = plt.subplots(1, 2, figsize=(11, 4.3), layout="constrained")
     x = np.arange(len(families))
-    width = 0.12
-    colors = ("#6B7889", "#90A8BF", "#1E6894", "#447E72", "#D3A071", "#A95030")
+    width = 0.72 / len(outcomes)
+    colors = dict(zip(METHODS, ("#6B7889", "#90A8BF", "#1E6894", "#447E72", "#D3A071", "#A95030")))
+    colors["randomized"] = "#266C98"
     for ax, metric, title in zip(axes, ("return", "retention"),
                                  ("Average episode return", "Return retained vs. own nominal baseline")):
-        for i, (method, color) in enumerate(zip(METHODS, colors)):
-            ax.bar(x + (i - 2.5) * width, [outcomes[method][f][metric] for f in families],
-                   width, label=method, color=color)
+        for i, method in enumerate(outcomes):
+            offset = (i - (len(outcomes) - 1) / 2) * width
+            ax.bar(x + offset, [outcomes[method][f][metric] for f in families],
+                   width, label=method, color=colors[method])
         ax.set(title=title, xticks=x, xticklabels=families)
         ax.grid(axis="y", color="#DEE5E8")
         ax.set_axisbelow(True)

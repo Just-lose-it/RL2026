@@ -16,6 +16,7 @@ FIELDS = {
     "FRIC": ("contact_friction", "fractional_reduction"),
     "MASS": ("torso_mass_and_inertia", "fractional_increase"),
     "PUSH": ("external_force", "impulse_ns"),
+    "DAMP": ("joint_damping", "fractional_increase"),
 }
 
 
@@ -41,6 +42,9 @@ class PerturbedHopper(gym.Wrapper):
             model.body_mass[self._torso_id] *= 1.0 + severity
             model.body_inertia[self._torso_id] *= 1.0 + severity
             mujoco.mj_setConst(model, self.unwrapped.data)
+        if family == "DAMP" and severity:
+            # Only the three driven hinge joints have nonzero passive damping.
+            model.dof_damping[model.dof_damping > 0] *= 1.0 + severity
 
     def reset(self, *, seed=None, options=None):
         self._step_index = 0

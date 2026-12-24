@@ -27,6 +27,17 @@ def foot_contact_friction(env):
 
 
 def verify_physical_shifts():
+    with closing(make_env()) as clean, closing(make_env("DAMP", 1.0)) as damped:
+        base = clean.unwrapped.model.dof_damping
+        assert np.count_nonzero(base) == 3
+        np.testing.assert_array_equal(damped.unwrapped.model.dof_damping, 2 * base)
+        np.testing.assert_array_equal(damped.unwrapped.model.actuator_gear,
+                                      clean.unwrapped.model.actuator_gear)
+        for env in (clean, damped):
+            env.reset(seed=123)
+        np.testing.assert_allclose(damped.unwrapped.data.qfrc_passive,
+                                   2 * clean.unwrapped.data.qfrc_passive)
+    print("DAMP: passive joint force doubles with unchanged motor gear")
     with closing(make_env()) as clean, closing(make_env("FRIC", 0.5)) as slippery:
         np.testing.assert_allclose(foot_contact_friction(slippery),
                                    0.5 * foot_contact_friction(clean))
