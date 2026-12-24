@@ -160,3 +160,24 @@ python scan_dyn.py --checkpoints runs/ppo-transfer --output runs/dyn-scan
 ```
 
 [曲线](results/dyn_scan/dyn_scan.png) · [带分解的汇总](results/dyn_scan/summary.json) · [逐回合数据](results/dyn_scan/episodes.csv)
+
+### 地面摩擦、躯干负载与外力评估
+
+对原有四个单扰动训练组和两个 PPO 加权对照组的 18 个 checkpoint 追加评估。每个 checkpoint 在无扰动和三个新扰动条件下，用同一组 30 个新评估种子（53000–53029）各跑 30 回合，共 2,160 回合。回报保留率先除以各 checkpoint 自身的无扰动回报，再对三个训练种子取平均。
+
+| 新条件 | 最终评估强度 | 参考策略的两组平均回报降幅 |
+| --- | --- | ---: |
+| FRIC | 地面和机器人几何体的切向摩擦系数都乘 0.98，使有效接触摩擦同步降低 2%。整回合固定。 | 22.9% / 45.2% |
+| MASS | 躯干质量与转动惯量都乘 1.175，几何和质心位置固定。整回合固定。 | 20.7% / 23.6% |
+| PUSH | 第 50、150、250… 步给躯干一个向后 17 N·s 的冲量，施力持续一个控制步。 | 58.0% / 39.1% |
+
+先用原无扰动参考 checkpoint 的两套 20 种子评估扫粗网格，再在较轻的区间细扫。选参考策略在两轮都掉分至少 20% 的最小网格值。不同环境的实际降幅仍有差异。FRIC 缩放双方的摩擦系数，使默认的接触摩擦混合规则保留同一缩放比例。MASS 相当于增加躯干密度，近似中心负载。PUSH 保持观测、动作通道和奖励函数原样，直接向躯干施加外力。
+
+ACT 训练相对 NONE 的平均回报差在 FRIC、MASS、PUSH 下分别为 +448、+867、+137 分，三个条件各有两个配对种子提高。加权 PPO 相对等权 PPO 的平均回报差分别为 +1,235、+371、+95 分，保留率差分别为 +10.3、−17.7、−5.5 个百分点。原 DYN 训练组在 PUSH 中的回报均值最高（约 617 分）。每个新扰动只挑了一档完整评估，三个训练种子的比较适合描述方向和异质性。
+
+```sh
+python verify_env.py
+python validate_physical_shifts.py --output runs/physical-shifts
+```
+
+[对照图](results/physical_shifts/physical_shifts.png) · [逐种子汇总](results/physical_shifts/summary.json) · [逐回合数据](results/physical_shifts/episodes.csv)

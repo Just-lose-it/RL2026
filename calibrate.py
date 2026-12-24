@@ -19,7 +19,7 @@ from stable_baselines3 import PPO
 from hopper_env import FIELDS, make_env
 
 
-FAMILIES = tuple(family for family in FIELDS if family != "NONE")
+FAMILIES = ("OBS", "ACT", "REW", "DYN")
 
 
 def evaluate(policy, family, severity, seeds):
